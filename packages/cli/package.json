@@ -1,0 +1,58 @@
+{
+  "name": "argus-review",
+  "version": "1.0.0",
+  "description": "Argus - The hundred-eyed code reviewer. AI-powered architect-level PR reviews using Claude Code or Codex.",
+  "main": "dist/argus.js",
+  "bin": {
+    "argus": "./bin/argus"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahil1807/argus-review.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/sahil1807/argus-review#readme",
+  "bugs": {
+    "url": "https://github.com/sahil1807/argus-review/issues"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/argus.ts",
+    "dev": "tsx src/argus.ts",
+    "watch": "tsc --watch",
+    "argus": "tsx src/argus.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:ci": "jest --ci --coverage --maxWorkers=2"
+  },
+  "keywords": [
+    "argus",
+    "pr-review",
+    "code-review",
+    "ai",
+    "claude",
+    "codex",
+    "architecture",
+    "github",
+    "pull-request"
+  ],
+  "author": "Sahil Arora",
+  "license": "MIT",
+  "dependencies": {
+    "boxen": "^5.1.2",
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0",
+    "ora": "^5.4.1",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.5",
+    "@types/prompts": "^2.4.9",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "name": "argus-pr-review",
+  "displayName": "Argus PR Review",
+  "description": "VSCode extension for Argus PR security review integration",
+  "version": "1.0.0",
+  "publisher": "sahil1807",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahil1807/argus-review.git",
+    "directory": "packages/vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "argus-explorer",
+          "title": "Argus PR Review",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "argus-explorer": [
+        {
+          "id": "argus.issueExplorer",
+          "name": "Security Issues"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "argus.refreshIssues",
+        "title": "Refresh Issues",
+        "icon": "$(refresh)",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.postSelected",
+        "title": "Post Selected Issues to GitHub",
+        "icon": "$(cloud-upload)",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.postAllCritical",
+        "title": "Post All Critical Issues",
+        "icon": "$(warning)",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.toggleIssueSelection",
+        "title": "Toggle Issue Selection",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.copyAIPrompt",
+        "title": "Copy AI Prompt",
+        "icon": "$(copy)",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.editComment",
+        "title": "Edit Comment",
+        "icon": "$(edit)",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.updateComment",
+        "title": "Update GitHub Comment",
+        "icon": "$(sync)",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.openFile",
+        "title": "Open File",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.showPostStats",
+        "title": "Show Posting Statistics",
+        "category": "Argus"
+      },
+      {
+        "command": "argus.clearPostHistory",
+        "title": "Clear Posting History",
+        "category": "Argus"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "argus.refreshIssues",
+          "when": "view == argus.issueExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "argus.postSelected",
+          "when": "view == argus.issueExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "argus.toggleIssueSelection",
+          "when": "view == argus.issueExplorer && viewItem == issue"
+        },
+        {
+          "command": "argus.copyAIPrompt",
+          "when": "view == argus.issueExplorer && viewItem == issue",
+          "group": "inline"
+        },
+        {
+          "command": "argus.editComment",
+          "when": "view == argus.issueExplorer && viewItem == issue"
+        },
+        {
+          "command": "argus.updateComment",
+          "when": "view == argus.issueExplorer && viewItem == issue",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Argus PR Review",
+      "properties": {
+        "argus.sarifPath": {
+          "type": "string",
+          "default": "./argus-output.sarif",
+          "description": "Path to Argus SARIF output file (relative to workspace root)"
+        },
+        "argus.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-refresh when SARIF file changes"
+        },
+        "argus.prUrl": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub PR URL for posting comments (e.g., https://github.com/owner/repo/pull/123)"
+        },
+        "argus.confirmBeforePosting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show confirmation dialog before posting comments to GitHub"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
