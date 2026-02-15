@@ -5,11 +5,12 @@
  * Also provides utilities for getting git commit information from workspace.
  */
 
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
 import { promisify } from 'util';
 import * as path from 'path';
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export interface PRInfo {
   owner: string;
@@ -162,9 +163,17 @@ export async function getLatestCommitFromPR(
 ): Promise<string> {
   try {
     // Use gh CLI to get PR info
-    const { stdout } = await execAsync(
-      `gh pr view ${pullNumber} --repo ${owner}/${repo} --json commits --jq '.commits[-1].oid'`
-    );
+    const { stdout } = await execFileAsync('gh', [
+      'pr',
+      'view',
+      String(pullNumber),
+      '--repo',
+      `${owner}/${repo}`,
+      '--json',
+      'commits',
+      '--jq',
+      '.commits[-1].oid',
+    ]);
 
     const sha = stdout.trim();
 

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Argus | Architect-Level PR Reviews</title>
+    <meta
+      name="description"
+      content="Argus gives you architect-level PR reviews using your existing Claude Code or Codex subscription. Review in terminal or VSCode and talk to code with AI-native workflows."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+
+    <header class="container site-header reveal">
+      <div class="brand">Argus</div>
+      <nav class="header-links">
+        <a href="https://github.com/sahil1807/argus-review">GitHub</a>
+        <a href="https://www.npmjs.com/package/argus-review">npm</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow reveal">Production-grade PR intelligence</p>
+        <h1 class="reveal">
+          Architect-level GitHub PR review using the AI subscriptions you already pay for.
+        </h1>
+        <p class="lead reveal">
+          Argus runs with Claude Code or Codex CLI, evaluates real diffs, and returns structured feedback you can act on in minutes.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="https://github.com/sahil1807/argus-review">Get Started</a>
+          <a class="btn btn-secondary" href="https://www.npmjs.com/package/argus-review">Install from npm</a>
+        </div>
+      </section>
+
+      <section class="container cards-section">
+        <h2 class="section-title reveal">Why teams adopt Argus</h2>
+        <div class="grid-3">
+          <article class="card reveal">
+            <h3>Reuse Existing Subscriptions</h3>
+            <p>
+              No separate API billing path. Use your existing Claude Code or Codex CLI subscription directly.
+            </p>
+          </article>
+          <article class="card reveal">
+            <h3>Review Where You Work</h3>
+            <p>
+              Analyze PRs directly in terminal and export SARIF for VSCode workflows.
+            </p>
+          </article>
+          <article class="card reveal">
+            <h3>Talk to Code Naturally</h3>
+            <p>
+              Run review loops through Claude Code or Codex to reason over diffs and implementation tradeoffs.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container workflow-section">
+        <h2 class="section-title reveal">How it works</h2>
+        <ol class="workflow reveal">
+          <li>Pass a PR URL or shorthand reference.</li>
+          <li>Argus fetches metadata and diffs through GitHub CLI.</li>
+          <li>Argus constructs an architect-level review prompt.</li>
+          <li>Claude Code or Codex generates structured findings.</li>
+          <li>You publish, export, or act on findings in your normal flow.</li>
+        </ol>
+      </section>
+
+      <section class="container cards-section">
+        <h2 class="section-title reveal">Built for production use</h2>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3>Quality and Governance</h3>
+            <ul>
+              <li>CI across supported Node versions</li>
+              <li>Packaged-install smoke checks in CI</li>
+              <li>Security disclosure process and support docs</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Output and Integrations</h3>
+            <ul>
+              <li>Terminal, Markdown, JSON, SARIF outputs</li>
+              <li>Custom standards from repo-local and remote sources</li>
+              <li>Interactive workflows for targeted comment posting</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container site-footer reveal">
+      <p>Argus is open source under the MIT License.</p>
+      <p>
+        <a href="https://github.com/sahil1807/argus-review">Repository</a>
+        <span class="sep">|</span>
+        <a href="https://www.npmjs.com/package/argus-review">Package</a>
+      </p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

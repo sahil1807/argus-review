@@ -1,6 +1,6 @@
 import prompts from 'prompts';
 import chalk from 'chalk';
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
 import { promisify } from 'util';
 import * as fs from 'fs/promises';
 import * as os from 'os';
@@ -12,6 +12,7 @@ import { SummaryPoster } from './ui/summary-poster';
 import { CodeContextExtractor } from './ui/code-context';
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 /**
  * Interactive PR Comment Review Workflow
@@ -455,23 +456,28 @@ export class InteractiveReviewer {
     approved: ApprovedComment
   ): Promise<void> {
     // Get the latest commit SHA
-    const { stdout: commitSha } = await execAsync(
-      `gh api repos/${owner}/${repo}/pulls/${prNumber} --jq .head.sha`
-    );
+    const { stdout: commitSha } = await execFileAsync('gh', [
+      'api',
+      `repos/${owner}/${repo}/pulls/${prNumber}`,
+      '--jq',
+      '.head.sha',
+    ]);
 
     const trimmedSha = commitSha.trim();
 
-    // Escape comment for JSON
-    const escapedComment = approved.comment.replace(/"/g, '\\"').replace(/\n/g, '\\n');
-
     // Post comment using gh CLI
-    await execAsync(
-      `gh api repos/${owner}/${repo}/pulls/${prNumber}/comments ` +
-      `-f body="${escapedComment}" ` +
-      `-f commit_id="${trimmedSha}" ` +
-      `-f path="${approved.file}" ` +
-      `-F line=${approved.line}`
-    );
+    await execFileAsync('gh', [
+      'api',
+      `repos/${owner}/${repo}/pulls/${prNumber}/comments`,
+      '-f',
+      `body=${approved.comment}`,
+      '-f',
+      `commit_id=${trimmedSha}`,
+      '-f',
+      `path=${approved.file}`,
+      '-F',
+      `line=${approved.line}`,
+    ]);
   }
 
   /**

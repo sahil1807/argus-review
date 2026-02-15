@@ -1,12 +1,13 @@
 import prompts from 'prompts';
 import chalk from 'chalk';
 import ora from 'ora';
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
 import { promisify } from 'util';
 import { Issue, ReviewSummaryContent, PostingMode, ApprovedComment } from '../types';
 import { PRContext } from '../pr-fetcher';
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export class SummaryPoster {
   private prContext: PRContext;
@@ -323,8 +324,12 @@ export class SummaryPoster {
    * Post a comment on the PR (not a line comment)
    */
   private async postPRComment(owner: string, repo: string, prNumber: number, body: string): Promise<void> {
-    const escapedBody = body.replace(/'/g, "'\\''");
-    await execAsync(`gh api repos/${owner}/${repo}/issues/${prNumber}/comments -f body='${escapedBody}'`);
+    await execFileAsync('gh', [
+      'api',
+      `repos/${owner}/${repo}/issues/${prNumber}/comments`,
+      '-f',
+      `body=${body}`,
+    ]);
   }
 
   /**
@@ -369,7 +374,12 @@ export class SummaryPoster {
     spinner: ora.Ora
   ): Promise<void> {
     // Get latest commit SHA
-    const { stdout: prJson } = await execAsync(`gh api repos/${owner}/${repo}/pulls/${prNumber} --jq '.head.sha'`);
+    const { stdout: prJson } = await execFileAsync('gh', [
+      'api',
+      `repos/${owner}/${repo}/pulls/${prNumber}`,
+      '--jq',
+      '.head.sha',
+    ]);
     const commitSha = prJson.trim();
 
     let posted = 0;
@@ -403,15 +413,18 @@ export class SummaryPoster {
           }
         }
 
-        const escapedComment = commentBody.replace(/'/g, "'\\''").replace(/\n/g, '\\n');
-
-        await execAsync(
-          `gh api repos/${owner}/${repo}/pulls/${prNumber}/comments ` +
-            `-f body='${escapedComment}' ` +
-            `-f commit_id='${commitSha}' ` +
-            `-f path='${targetFile}' ` +
-            `-F line=${targetLine}`
-        );
+        await execFileAsync('gh', [
+          'api',
+          `repos/${owner}/${repo}/pulls/${prNumber}/comments`,
+          '-f',
+          `body=${commentBody}`,
+          '-f',
+          `commit_id=${commitSha}`,
+          '-f',
+          `path=${targetFile}`,
+          '-F',
+          `line=${targetLine}`,
+        ]);
 
         posted++;
       } catch (error: any) {
@@ -465,9 +478,13 @@ export class SummaryPoster {
     body: string,
     event: 'APPROVE' | 'REQUEST_CHANGES' | 'COMMENT'
   ): Promise<void> {
-    const escapedBody = body.replace(/'/g, "'\\''");
-    await execAsync(
-      `gh api repos/${owner}/${repo}/pulls/${prNumber}/reviews ` + `-f body='${escapedBody}' ` + `-f event='${event}'`
-    );
+    await execFileAsync('gh', [
+      'api',
+      `repos/${owner}/${repo}/pulls/${prNumber}/reviews`,
+      '-f',
+      `body=${body}`,
+      '-f',
+      `event=${event}`,
+    ]);
   }
 }

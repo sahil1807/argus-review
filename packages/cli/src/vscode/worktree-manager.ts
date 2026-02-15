@@ -1,4 +1,4 @@
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
 import { promisify } from 'util';
 import * as fs from 'fs/promises';
 import * as path from 'path';
@@ -6,6 +6,7 @@ import * as os from 'os';
 import chalk from 'chalk';
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export interface WorktreeInfo {
   path: string;
@@ -142,7 +143,7 @@ export class WorktreeManager {
     await fs.mkdir(path.dirname(clonePath), { recursive: true });
 
     try {
-      await execAsync(`gh repo clone ${owner}/${repo} "${clonePath}"`);
+      await execFileAsync('gh', ['repo', 'clone', `${owner}/${repo}`, clonePath]);
     } catch (error: any) {
       throw new Error(`Failed to clone repository. Make sure 'gh' is installed and authenticated.\n${error.message}`);
     }

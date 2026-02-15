@@ -1,7 +1,7 @@
-import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import { promisify } from 'util';
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export interface RepoInfo {
   owner: string;
@@ -31,9 +31,9 @@ export class ConfigFetcher {
   static async fetchConfigFromGitHub(owner: string, repo: string): Promise<any | null> {
     try {
       // Use gh CLI to fetch file content from default branch
-      const { stdout } = await execAsync(
-        `gh api repos/${owner}/${repo}/contents/.codereview.json`
-      );
+      const { stdout } = await execFileAsync('gh', ['api', `repos/${owner}/${repo}/contents/.codereview.json`], {
+        maxBuffer: 5 * 1024 * 1024,
+      });
 
       if (!stdout || stdout.trim() === '') {
         return null;

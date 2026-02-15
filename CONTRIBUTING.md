@@ -1,6 +1,6 @@
 # Contributing to Argus
 
-Thanks for your interest in contributing to Argus! Here's how to get started.
+Thanks for contributing. This guide documents how to propose changes safely and efficiently.
 
 ## Development Setup
 
@@ -10,48 +10,59 @@ cd argus-review
 npm install
 ```
 
-### CLI Development
+## Local Commands
+
+From repository root:
 
 ```bash
-cd packages/cli
-npm run dev          # Run directly with tsx
-npm run build        # Compile TypeScript
-npm test             # Run tests
-npm run watch        # Watch mode
+npm run build
+npm test
 ```
 
-### VSCode Extension Development
+CLI package only:
 
 ```bash
-cd packages/vscode
-npm run compile      # Compile TypeScript
-npm run watch        # Watch mode
-# Press F5 in VSCode to launch Extension Development Host
+npm run build --workspace=packages/cli
+npm test --workspace=packages/cli
 ```
 
-## Making Changes
+VSCode package only:
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feat/my-feature`
-3. Make your changes
-4. Run tests: `npm test` from the root
-5. Commit with a clear message
-6. Push and open a Pull Request
+```bash
+npm run compile --workspace=packages/vscode
+npm run lint --workspace=packages/vscode
+```
 
-## Code Style
+## Branch and PR Flow
 
-- TypeScript strict mode
-- Use existing patterns in the codebase
-- Keep functions focused and small
-- Add tests for new functionality
+1. Create a focused branch from `main`.
+2. Keep changes scoped to one concern.
+3. Update docs when behavior changes.
+4. Open a PR using the PR template.
+
+## Engineering Expectations
+
+- Keep TypeScript strict and avoid `any` unless justified.
+- Prefer safe argument-based command execution over shell interpolation.
+- Add or update tests for behavior changes.
+- Preserve backward compatibility for the public CLI where possible.
+
+## Commit Guidance
+
+Use clear, descriptive commit messages. Conventional Commit style is preferred.
+
+Examples:
+
+- `feat(cli): add SARIF output flag`
+- `fix(pr-fetcher): prevent unsafe gh invocation`
+- `docs(readme): clarify CI usage`
 
 ## Reporting Issues
 
-- Use GitHub Issues
-- Include steps to reproduce
-- Include your environment (OS, Node version, AI tool version)
-- Include relevant error output
+Use GitHub issue templates for bugs and feature requests.
 
-## License
+For security reports, follow `SECURITY.md`.
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+## Community
+
+By participating, you agree to follow `CODE_OF_CONDUCT.md`.

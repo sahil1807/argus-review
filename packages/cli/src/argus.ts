@@ -40,6 +40,7 @@ import { VSCodeIntegration } from './argus/vscode-integration';
 import { SARIFFormatter } from './output/sarif-formatter';
 
 const execAsync = promisify(exec);
+const packageVersion = require('../package.json').version as string;
 
 // ═══════════════════════════════════════════════════════════════════
 // GLOBAL PROMPTS CONFIG
@@ -124,7 +125,7 @@ const program = new Command();
 program
   .name('argus')
   .description('Argus - The hundred-eyed code reviewer')
-  .version('2.0.0')
+  .version(packageVersion)
   .argument('[pr-url]', 'GitHub PR URL to review')
   .option('-q, --quick', 'Quick mode - non-interactive analysis')
   .option('-o, --output <path>', 'Export review to file (supports .md and .json)')

@@ -1,10 +1,10 @@
 {
   "name": "argus-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Argus - The hundred-eyed code reviewer. AI-powered architect-level PR reviews using Claude Code or Codex.",
   "main": "dist/argus.js",
   "bin": {
-    "argus": "./bin/argus"
+    "argus": "./dist/argus.js"
   },
   "repository": {
     "type": "git",
@@ -17,6 +17,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepack": "npm run build",
     "start": "tsx src/argus.ts",
     "dev": "tsx src/argus.ts",
     "watch": "tsc --watch",

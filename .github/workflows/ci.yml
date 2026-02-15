@@ -21,15 +21,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build CLI
-        run: npm run build --workspace=packages/cli
-
-      - name: Test CLI
-        run: npm test --workspace=packages/cli
+      - name: Build Workspaces
+        run: npm run build
 
       - name: Build VSCode Extension
         run: npm run compile --workspace=packages/vscode
+
+      - name: Test Full Workspace
+        run: npm test
+
+      - name: Smoke Test Packed CLI Install
+        run: |
+          npm pack --workspace=packages/cli --pack-destination /tmp
+          PACKAGE_TGZ="$(ls -t /tmp/argus-review-*.tgz | head -n 1)"
+          rm -rf /tmp/argus-smoke
+          mkdir -p /tmp/argus-smoke
+          npm install --prefix /tmp/argus-smoke "$PACKAGE_TGZ"
+          /tmp/argus-smoke/node_modules/.bin/argus --version

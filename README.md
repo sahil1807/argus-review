@@ -1,73 +1,99 @@
-# Argus - The Hundred-Eyed Code Reviewer
+# Argus
 
-AI-powered, architect-level GitHub PR reviews using your existing Claude Code or Codex subscription.
+Architect-level GitHub PR reviews powered by your existing Claude Code or Codex CLI subscription.
 
-**No API costs.** Uses your CLI subscription directly.
+[![CI](https://github.com/sahil1807/argus-review/actions/workflows/ci.yml/badge.svg)](https://github.com/sahil1807/argus-review/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/argus-review.svg)](https://www.npmjs.com/package/argus-review)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Project site: https://sahil1807.github.io/argus-review/
+
+## Why Argus
+
+Argus is designed for teams that want stronger PR quality without new API spend.
+
+- Use existing subscriptions of Claude Code or Codex
+- Evaluate diffs directly in the terminal or with VSCode/SARIF workflows
+- Talk to your code through Claude Code or Codex and get structured review output
 
 ## What It Does
 
-```
-You provide a GitHub PR URL
-  -> Argus fetches the PR via `gh` CLI
-  -> Builds an architect-level review prompt
+```text
+You provide a PR reference
+  -> Argus fetches diff + metadata via GitHub CLI
+  -> Builds a structured architect-level prompt
   -> Invokes Claude Code or Codex CLI
-  -> Outputs structured, actionable feedback
+  -> Produces actionable issues, recommendations, and optional exports
 ```
 
-## Key Features
+## Core Capabilities
 
-- **Architecture-focused** - SOLID principles, design patterns, coupling/cohesion
-- **Security analysis** - SQL injection, XSS, auth issues, secret exposure
-- **Performance** - Algorithm complexity, N+1 queries, caching opportunities
-- **Cross-module impact** - Breaking changes, dependency analysis
-- **Multiple formats** - Terminal output, Markdown reports, SARIF for VSCode
-- **Custom rules** - Load project-specific standards from `.argusrules`, `.cursorrules`, or a GitHub repo
-- **Smart caching** - 24-hour cache with diff-based invalidation
-- **VSCode integration** - View issues inline with SARIF Viewer
+- Architecture-focused review: coupling/cohesion, SOLID, module boundaries, design fit
+- Security checks: auth flaws, injection risk, unsafe data handling, exposed secrets
+- Performance checks: expensive operations, query anti-patterns, caching opportunities
+- Cross-module impact analysis: breaking changes, integration and compatibility concerns
+- Output formats: terminal, Markdown, JSON, SARIF
+- Standards-aware prompting: `.argusrules`, `.cursorrules`, `.windsurfrules`, repo guidelines
+- Remote standards loading from GitHub repositories
+- Interactive review workflows for curated comment posting
 
-## Prerequisites
+## Install
 
-1. **GitHub CLI** (`gh`): https://cli.github.com/
-2. **Claude Code** or **Codex** CLI installed
-3. **Node.js 18+**
+### Prerequisites
 
-## Installation
+1. Node.js 18+
+2. GitHub CLI (`gh`) authenticated (`gh auth login`)
+3. Claude Code or Codex CLI installed and authenticated
+
+### npm
 
 ```bash
-# From npm
 npm install -g argus-review
-
-# Or from source
-git clone https://github.com/sahil1807/argus-review.git
-cd argus-review
-npm install
-npm run build --workspace=packages/cli
-npm link --workspace=packages/cli
 ```
 
-## Usage
+### Verify
 
 ```bash
-# Full GitHub URL
+argus --version
+```
+
+## Quick Start
+
+```bash
+# Full URL
 argus https://github.com/org/repo/pull/123
 
 # Shorthand
 argus org/repo#123
 
-# Just PR number (when in a git repo)
+# PR number from current git repo
 argus 123
+```
 
-# Interactive mode
-argus
+## Typical Workflows
 
-# Quick mode for CI/CD
+### Interactive review (recommended)
+
+```bash
+argus https://github.com/org/repo/pull/123
+```
+
+### CI-friendly quick gate
+
+```bash
 argus https://github.com/org/repo/pull/123 --quick --fail-on critical
+```
 
-# Use saved defaults (skip wizard)
-argus https://github.com/org/repo/pull/123 --use-defaults
+### Save report to file
 
-# Export to file
+```bash
 argus https://github.com/org/repo/pull/123 --quick --output review.md
+```
+
+### Use saved defaults
+
+```bash
+argus https://github.com/org/repo/pull/123 --use-defaults
 ```
 
 ## Configuration
@@ -80,23 +106,22 @@ Create `.codereview.json` in your project root:
   "outputDir": "./reviews",
   "focusAreas": ["architecture", "security", "performance"],
   "customRules": [
-    "Always use the repository pattern",
-    "API responses must use standard envelope format"
+    "Use repository pattern for persistence",
+    "API responses must follow the standard envelope"
   ]
 }
 ```
 
-### Custom Rules
+### Rules Sources
 
 Argus automatically reads from:
-- `.argusrules` - Argus-specific rules
-- `.cursorrules` / `.windsurfrules` - Editor rules
+
+- `.argusrules`
+- `.cursorrules` / `.windsurfrules`
 - `.github/review-guidelines.md`
 - `ARCHITECTURE.md`
 
-### Remote Standards
-
-Load rules from a GitHub repository:
+### Remote Standards Example
 
 ```json
 {
@@ -109,22 +134,35 @@ Load rules from a GitHub repository:
 }
 ```
 
+## Privacy and Security Notes
+
+- Argus sends PR context and prompts to the selected AI CLI tool on your machine.
+- Review your organization policy before sending proprietary code to third-party AI tools.
+- See `SECURITY.md` for vulnerability reporting.
+
 ## Packages
 
-| Package | Description |
-|---------|-------------|
-| [packages/cli](packages/cli/) | CLI tool (`argus` command) |
-| [packages/vscode](packages/vscode/) | VSCode extension for inline issue viewing |
+| Package | Purpose |
+| --- | --- |
+| `packages/cli` | Main `argus` command-line tool |
+| `packages/vscode` | VSCode extension for review visualization and posting flows |
 
 ## Development
 
 ```bash
-npm install              # Install all workspace dependencies
-npm run build            # Build all packages
-npm test                 # Test all packages
+npm install
+npm run build
+npm test
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+- Contribution guide: `CONTRIBUTING.md`
+- Support channels: `SUPPORT.md`
+- Security process: `SECURITY.md`
+- Changelog: `CHANGELOG.md`
+
+## GitHub Pages
+
+A lightweight project site is included in `docs/` and deploys through GitHub Pages workflow.
 
 ## License
 

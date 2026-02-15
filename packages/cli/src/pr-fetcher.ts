@@ -1,9 +1,9 @@
-import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { withRetry } from './utils/retry';
 import { GitHubError, FileSystemError, ValidationError } from './core/errors';
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export interface PRContext {
   url: string;
@@ -38,13 +38,24 @@ export interface PRCommit {
 }
 
 export class PRFetcher {
+  private static async runGit(args: string[]): Promise<string> {
+    const { stdout } = await execFileAsync('git', args);
+    return stdout;
+  }
+
+  private static async runGh(args: string[]): Promise<string> {
+    const { stdout } = await execFileAsync('gh', args, {
+      maxBuffer: 10 * 1024 * 1024,
+    });
+    return stdout;
+  }
+
   /**
    * Get current repository from git remote
    */
   private static async getCurrentRepo(): Promise<{ owner: string; repo: string } | null> {
     try {
-      const { stdout } = await execAsync('git remote get-url origin');
-      const url = stdout.trim();
+      const url = (await this.runGit(['remote', 'get-url', 'origin'])).trim();
 
       // Match GitHub SSH URL: git@github.com:owner/repo.git
       let match = url.match(/git@github\.com:([^/]+)\/(.+?)(\.git)?$/);
@@ -135,85 +146,91 @@ export class PRFetcher {
     const prInfo = await this.parsePRUrl(url);
 
     let prNumber: number;
-    let repoFlag = '';
+    let repoRef = '';
 
     if (prInfo) {
       prNumber = prInfo.number;
-      repoFlag = `-R ${prInfo.owner}/${prInfo.repo}`;
+      repoRef = `${prInfo.owner}/${prInfo.repo}`;
     } else {
       throw ValidationError.invalidPRUrl(url);
     }
 
     try {
+      const repoArgs = ['--repo', repoRef];
 
-    // Fetch PR metadata with retry
-    const { stdout: prJson } = await withRetry(
-      () =>
-        execAsync(
-          `gh pr view ${prNumber} ${repoFlag} --json number,title,author,baseRefName,headRefName,body,url`
-        ),
-      { maxRetries: 3 }
-    );
-    const prData = JSON.parse(prJson);
+      // Fetch PR metadata with retry
+      const prJson = await withRetry(
+        () =>
+          this.runGh([
+            'pr',
+            'view',
+            String(prNumber),
+            ...repoArgs,
+            '--json',
+            'number,title,author,baseRefName,headRefName,body,url',
+          ]),
+        { maxRetries: 3 }
+      );
+      const prData = JSON.parse(prJson);
 
-    // Fetch PR diff with retry
-    const { stdout: diff } = await withRetry(
-      () => execAsync(`gh pr diff ${prNumber} ${repoFlag}`),
-      { maxRetries: 3 }
-    );
+      // Fetch PR diff with retry
+      const diff = await withRetry(
+        () => this.runGh(['pr', 'diff', String(prNumber), ...repoArgs]),
+        { maxRetries: 3 }
+      );
 
-    // Fetch PR commits with retry
-    const { stdout: commitsJson } = await withRetry(
-      () => execAsync(`gh pr view ${prNumber} ${repoFlag} --json commits`),
-      { maxRetries: 3 }
-    );
-    const commitsData = JSON.parse(commitsJson);
+      // Fetch PR commits with retry
+      const commitsJson = await withRetry(
+        () => this.runGh(['pr', 'view', String(prNumber), ...repoArgs, '--json', 'commits']),
+        { maxRetries: 3 }
+      );
+      const commitsData = JSON.parse(commitsJson);
 
-    // Fetch changed files with retry
-    const { stdout: filesJson } = await withRetry(
-      () => execAsync(`gh pr view ${prNumber} ${repoFlag} --json files`),
-      { maxRetries: 3 }
-    );
-    const filesData = JSON.parse(filesJson);
+      // Fetch changed files with retry
+      const filesJson = await withRetry(
+        () => this.runGh(['pr', 'view', String(prNumber), ...repoArgs, '--json', 'files']),
+        { maxRetries: 3 }
+      );
+      const filesData = JSON.parse(filesJson);
 
-    // Parse changed files
-    const changedFiles: PRFile[] = filesData.files.map((file: any) => ({
-      path: file.path,
-      status: this.mapFileStatus(file.additions, file.deletions),
-      additions: file.additions,
-      deletions: file.deletions,
-    }));
+      // Parse changed files
+      const changedFiles: PRFile[] = filesData.files.map((file: any) => ({
+        path: file.path,
+        status: this.mapFileStatus(file.additions, file.deletions),
+        additions: file.additions,
+        deletions: file.deletions,
+      }));
 
-    // Calculate stats
-    const stats = changedFiles.reduce(
-      (acc, file) => ({
-        filesChanged: acc.filesChanged + 1,
-        additions: acc.additions + file.additions,
-        deletions: acc.deletions + file.deletions,
-      }),
-      { filesChanged: 0, additions: 0, deletions: 0 }
-    );
+      // Calculate stats
+      const stats = changedFiles.reduce(
+        (acc, file) => ({
+          filesChanged: acc.filesChanged + 1,
+          additions: acc.additions + file.additions,
+          deletions: acc.deletions + file.deletions,
+        }),
+        { filesChanged: 0, additions: 0, deletions: 0 }
+      );
 
-    // Parse commits
-    const commits: PRCommit[] = commitsData.commits.map((commit: any) => ({
-      sha: commit.oid.substring(0, 7),
-      message: commit.messageHeadline,
-      author: commit.authors?.[0]?.login || 'unknown',
-    }));
+      // Parse commits
+      const commits: PRCommit[] = commitsData.commits.map((commit: any) => ({
+        sha: commit.oid.substring(0, 7),
+        message: commit.messageHeadline,
+        author: commit.authors?.[0]?.login || 'unknown',
+      }));
 
-    return {
-      url: prData.url,
-      number: prData.number,
-      title: prData.title,
-      author: prData.author.login,
-      baseBranch: prData.baseRefName,
-      headBranch: prData.headRefName,
-      description: prData.body || '',
-      diff,
-      changedFiles,
-      commits,
-      stats,
-    };
+      return {
+        url: prData.url,
+        number: prData.number,
+        title: prData.title,
+        author: prData.author.login,
+        baseBranch: prData.baseRefName,
+        headBranch: prData.headRefName,
+        description: prData.body || '',
+        diff,
+        changedFiles,
+        commits,
+        stats,
+      };
     } catch (error: any) {
       // Handle GitHub CLI errors with helpful messages
       const message = error.message?.toLowerCase() || '';
@@ -246,7 +263,7 @@ export class PRFetcher {
    */
   static async checkGhCLI(): Promise<boolean> {
     try {
-      await execAsync('gh --version');
+      await this.runGh(['--version']);
       return true;
     } catch {
       return false;

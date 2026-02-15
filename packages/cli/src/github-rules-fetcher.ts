@@ -1,7 +1,7 @@
-import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import { promisify } from 'util';
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 export interface StandardsSource {
   type: 'github' | 'local';
@@ -43,21 +43,17 @@ export class GitHubRulesFetcher {
 
     try {
       // Try using gh CLI first (works for private repos)
-      const { stdout } = await execAsync(
-        `gh api repos/${repo}/contents/${fullPath} --jq .content | base64 -d`,
-        { timeout: 30000 }
+      const { stdout } = await execFileAsync(
+        'gh',
+        ['api', `repos/${repo}/contents/${fullPath}`, '--jq', '.content'],
+        { timeout: 30000, maxBuffer: 5 * 1024 * 1024 }
       );
-      return stdout;
+      return Buffer.from(stdout.replace(/\s+/g, ''), 'base64').toString('utf-8');
     } catch (ghError) {
       // Fallback to raw GitHub URL (public repos only)
       try {
         const url = `https://raw.githubusercontent.com/${repo}/${refOrBranch}/${fullPath}`;
-        const { stdout } = await execAsync(`curl -s "${url}"`, { timeout: 30000 });
-
-        if (stdout.includes('404: Not Found')) {
-          throw new Error(`File not found: ${fullPath}`);
-        }
-
+        const { stdout } = await execFileAsync('curl', ['-fsSL', url], { timeout: 30000, maxBuffer: 5 * 1024 * 1024 });
         return stdout;
       } catch (curlError) {
         throw new Error(
@@ -173,7 +169,7 @@ export class GitHubRulesFetcher {
    */
   static async checkGhCLI(): Promise<boolean> {
     try {
-      await execAsync('gh --version');
+      await execFileAsync('gh', ['--version']);
       return true;
     } catch {
       return false;
