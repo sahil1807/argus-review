@@ -3,111 +3,269 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Argus | Architect-Level PR Reviews</title>
+    <title>Argus | AI-Native PR Review for Engineering Teams</title>
     <meta
       name="description"
-      content="Argus gives you architect-level PR reviews using your existing Claude Code or Codex subscription. Review in terminal or VSCode and talk to code with AI-native workflows."
+      content="Argus gives engineering teams architect-level PR reviews using existing Claude Code or Codex subscriptions. Review in terminal or VSCode without introducing a new AI billing surface."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="bg-orb bg-orb-a"></div>
-    <div class="bg-orb bg-orb-b"></div>
+    <div class="mesh mesh-a" aria-hidden="true"></div>
+    <div class="mesh mesh-b" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
 
-    <header class="container site-header reveal">
-      <div class="brand">Argus</div>
-      <nav class="header-links">
-        <a href="https://github.com/sahil1807/argus-review">GitHub</a>
-        <a href="https://www.npmjs.com/package/argus-review">npm</a>
+    <header class="shell topbar reveal">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>Argus</span>
+      </a>
+      <nav class="top-links">
+        <a href="#benefits">Benefits</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#trust">Production Readiness</a>
       </nav>
+      <div class="top-actions">
+        <a class="link-chip" href="https://github.com/sahil1807/argus-review">GitHub</a>
+        <a class="button-mini" href="https://www.npmjs.com/package/argus-review">Install</a>
+      </div>
     </header>
 
     <main>
-      <section class="hero container">
-        <p class="eyebrow reveal">Production-grade PR intelligence</p>
-        <h1 class="reveal">
-          Architect-level GitHub PR review using the AI subscriptions you already pay for.
-        </h1>
-        <p class="lead reveal">
-          Argus runs with Claude Code or Codex CLI, evaluates real diffs, and returns structured feedback you can act on in minutes.
+      <section class="shell hero">
+        <div class="hero-copy">
+          <p class="kicker reveal">Built for teams shipping under pressure</p>
+          <h1 class="reveal">Your team already pays for AI. Now get review quality that feels senior.</h1>
+          <p class="hero-lead reveal">
+            Most AI review tools add another platform, another bill, and generic output. Argus keeps you in your existing stack,
+            understands real diffs, and returns feedback that engineers can trust.
+          </p>
+          <ul class="hero-points reveal">
+            <li>Use existing subscriptions of Claude Code or Codex</li>
+            <li>Evaluate diffs in terminal or VSCode</li>
+            <li>Talk to code through Claude Code or Codex with structured outcomes</li>
+          </ul>
+          <div class="hero-cta reveal">
+            <a class="button button-primary" href="https://github.com/sahil1807/argus-review">Start with GitHub</a>
+            <a class="button button-secondary" href="https://www.npmjs.com/package/argus-review">Install from npm</a>
+          </div>
+          <p class="caption reveal">Open source. MIT licensed. Built for real PR workflows.</p>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Product preview">
+          <div class="panel-top">
+            <span class="pill">Live Review Session</span>
+            <span class="panel-ref">org/repo#324</span>
+          </div>
+          <div class="panel-tabs" role="tablist" aria-label="Preview mode">
+            <button class="tab is-active" data-tab="terminal" role="tab" aria-selected="true">Terminal</button>
+            <button class="tab" data-tab="vscode" role="tab" aria-selected="false">VSCode</button>
+          </div>
+
+          <div class="panel-body" data-panel="terminal">
+            <pre class="code-frame"><code>$ argus https://github.com/org/repo/pull/324 --quick
+
+Review Summary
+- critical: 2
+- warning: 5
+- info: 4
+
+Critical Findings
+1. auth middleware bypass in /api/admin
+2. unsafe dynamic SQL in reportService
+
+Recommended next steps
+- block merge until critical fixed
+- add regression tests on auth gate</code></pre>
+          </div>
+
+          <div class="panel-body is-hidden" data-panel="vscode">
+            <div class="vscode-mock">
+              <div class="vscode-file">src/services/reportService.ts</div>
+              <div class="vscode-line">line 118</div>
+              <p class="vscode-issue-title">Critical: Unsanitized user input in query builder</p>
+              <p class="vscode-issue-copy">
+                Argus highlighted this directly in SARIF output for inline review and team discussion.
+              </p>
+              <div class="issue-tags">
+                <span>security</span>
+                <span>critical</span>
+                <span>sql-injection</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="shell signal-strip reveal">
+        <div class="signal-card">
+          <p class="signal-title">No New AI Contract</p>
+          <p class="signal-copy">Keep procurement simple by reusing existing Claude Code or Codex subscriptions.</p>
+        </div>
+        <div class="signal-card">
+          <p class="signal-title">No Context Switching</p>
+          <p class="signal-copy">Review where you already work: CLI, VSCode, PR comments, and markdown outputs.</p>
+        </div>
+        <div class="signal-card">
+          <p class="signal-title">No Generic Feedback</p>
+          <p class="signal-copy">Architect-level prompts produce actionable findings with severity and impact context.</p>
+        </div>
+      </section>
+
+      <section class="shell section ai-era">
+        <div class="section-head reveal">
+          <p class="kicker">AI-native by default</p>
+          <h2>Designed for the 2026 engineering stack</h2>
+        </div>
+
+        <div class="ai-era-grid">
+          <article class="ai-copy reveal">
+            <h3>Argus acts like an AI review command center</h3>
+            <p>
+              Bring your preferred model runtime, feed it authentic repository context, and get structured findings instead
+              of vague text walls. Everything is optimized for a human+AI loop, not one-shot generation.
+            </p>
+            <ul>
+              <li>Model-flexible: Claude Code and Codex supported</li>
+              <li>Context-rich: PR metadata, diffs, commits, changed files</li>
+              <li>Action-ready: severity, impact, recommendation, export formats</li>
+            </ul>
+          </article>
+
+          <aside class="ai-graph reveal" aria-label="Agentic review visual">
+            <div class="graph-core\">Argus</div>
+            <span class="node node-a">GitHub PR</span>
+            <span class="node node-b">Claude Code</span>
+            <span class="node node-c">Codex</span>
+            <span class="node node-d">VSCode SARIF</span>
+            <span class="node node-e">Terminal Report</span>
+            <span class="node node-f">Policy Rules</span>
+            <svg viewBox="0 0 100 100" class="graph-lines" aria-hidden="true">
+              <path d="M50 50 L20 26 L50 50 L80 26 L50 50 L84 52 L50 50 L74 80 L50 50 L26 80 L50 50 L16 52" />
+            </svg>
+          </aside>
+        </div>
+      </section>
+
+      <section class="shell section" id="benefits">
+        <div class="section-head reveal">
+          <p class="kicker">Empathy-first product design</p>
+          <h2>This is what engineering teams tell us they need</h2>
+        </div>
+
+        <div class="pain-grid">
+          <article class="note-card reveal">
+            <h3>"We already pay for AI. Why another monthly bill?"</h3>
+            <p>Argus plugs into the subscriptions your developers already use every day.</p>
+          </article>
+          <article class="note-card reveal">
+            <h3>"Most AI review output is broad and low-signal."</h3>
+            <p>Argus is tuned for architecture, security, and cross-module impact, not just style nits.</p>
+          </article>
+          <article class="note-card reveal">
+            <h3>"Don’t force us into another dashboard."</h3>
+            <p>Terminal-first plus SARIF and PR comment workflows keep review inside your team habits.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="workflow">
+        <div class="section-head reveal">
+          <p class="kicker">Workflow</p>
+          <h2>From PR link to actionable decision in minutes</h2>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="step">
+            <span class="step-no">01</span>
+            <div>
+              <h3>Input any PR reference</h3>
+              <p>Full URL, shorthand, or PR number from your current repo.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-no">02</span>
+            <div>
+              <h3>Argus reads real diff context</h3>
+              <p>Files changed, commit history, and branch metadata are assembled through GitHub CLI.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-no">03</span>
+            <div>
+              <h3>Claude Code or Codex performs review</h3>
+              <p>Use your existing AI login and model access, no separate API key path required.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-no">04</span>
+            <div>
+              <h3>Ship clear outputs for humans and tools</h3>
+              <p>Terminal summaries, markdown reports, JSON, and SARIF for IDE-based investigation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="trust">
+        <div class="section-head reveal">
+          <p class="kicker">Production Readiness</p>
+          <h2>Open source project discipline, not a prototype landing page</h2>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card reveal">
+            <h3>Reliability</h3>
+            <ul>
+              <li>CI matrix on Node 18/20/22</li>
+              <li>Full workspace test runs</li>
+              <li>Packed-install smoke tests in CI</li>
+            </ul>
+          </article>
+          <article class="trust-card reveal">
+            <h3>Governance</h3>
+            <ul>
+              <li>Security policy and disclosure process</li>
+              <li>Code of conduct and contribution standards</li>
+              <li>Dependabot and release changelog discipline</li>
+            </ul>
+          </article>
+          <article class="trust-card reveal">
+            <h3>Developer Experience</h3>
+            <ul>
+              <li>CLI-first usage with quick-start defaults</li>
+              <li>Structured issue templates and PR template</li>
+              <li>Pages documentation deployed from workflow</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell cta-block reveal">
+        <h2>Make PR review feel like a senior engineer is in the room.</h2>
+        <p>
+          If your team is already using Claude Code or Codex, Argus gives you an immediate upgrade in review quality with minimal adoption friction.
         </p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-primary" href="https://github.com/sahil1807/argus-review">Get Started</a>
-          <a class="btn btn-secondary" href="https://www.npmjs.com/package/argus-review">Install from npm</a>
-        </div>
-      </section>
-
-      <section class="container cards-section">
-        <h2 class="section-title reveal">Why teams adopt Argus</h2>
-        <div class="grid-3">
-          <article class="card reveal">
-            <h3>Reuse Existing Subscriptions</h3>
-            <p>
-              No separate API billing path. Use your existing Claude Code or Codex CLI subscription directly.
-            </p>
-          </article>
-          <article class="card reveal">
-            <h3>Review Where You Work</h3>
-            <p>
-              Analyze PRs directly in terminal and export SARIF for VSCode workflows.
-            </p>
-          </article>
-          <article class="card reveal">
-            <h3>Talk to Code Naturally</h3>
-            <p>
-              Run review loops through Claude Code or Codex to reason over diffs and implementation tradeoffs.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="container workflow-section">
-        <h2 class="section-title reveal">How it works</h2>
-        <ol class="workflow reveal">
-          <li>Pass a PR URL or shorthand reference.</li>
-          <li>Argus fetches metadata and diffs through GitHub CLI.</li>
-          <li>Argus constructs an architect-level review prompt.</li>
-          <li>Claude Code or Codex generates structured findings.</li>
-          <li>You publish, export, or act on findings in your normal flow.</li>
-        </ol>
-      </section>
-
-      <section class="container cards-section">
-        <h2 class="section-title reveal">Built for production use</h2>
-        <div class="grid-2">
-          <article class="card reveal">
-            <h3>Quality and Governance</h3>
-            <ul>
-              <li>CI across supported Node versions</li>
-              <li>Packaged-install smoke checks in CI</li>
-              <li>Security disclosure process and support docs</li>
-            </ul>
-          </article>
-          <article class="card reveal">
-            <h3>Output and Integrations</h3>
-            <ul>
-              <li>Terminal, Markdown, JSON, SARIF outputs</li>
-              <li>Custom standards from repo-local and remote sources</li>
-              <li>Interactive workflows for targeted comment posting</li>
-            </ul>
-          </article>
+        <div class="hero-cta">
+          <a class="button button-primary" href="https://github.com/sahil1807/argus-review">Explore repository</a>
+          <a class="button button-secondary" href="https://www.npmjs.com/package/argus-review">Install Argus</a>
         </div>
       </section>
     </main>
 
-    <footer class="container site-footer reveal">
-      <p>Argus is open source under the MIT License.</p>
-      <p>
+    <footer class="shell footer reveal">
+      <p>Argus is open source under MIT.</p>
+      <div class="footer-links">
         <a href="https://github.com/sahil1807/argus-review">Repository</a>
-        <span class="sep">|</span>
-        <a href="https://www.npmjs.com/package/argus-review">Package</a>
-      </p>
+        <a href="https://sahil1807.github.io/argus-review/">Site</a>
+        <a href="https://www.npmjs.com/package/argus-review">npm</a>
+      </div>
     </footer>
 
     <script src="./app.js"></script>
