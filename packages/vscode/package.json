@@ -165,7 +165,7 @@
     "test": "node -e \"console.log('No automated VSCode extension tests configured yet.')\""
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
+    "@types/vscode": "^1.110.0",
     "@types/node": "18.x",
     "@typescript-eslint/eslint-plugin": "^6.15.0",
     "@typescript-eslint/parser": "^6.15.0",
